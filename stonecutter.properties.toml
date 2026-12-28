@@ -1,0 +1,14 @@
+versions.fabricLoader = "0.19.3"
+versions.smcl = "1.1.8"
+
+["26.3-fabric"]
+versioning = "range"
+mc.max = "26.4.1"
+versions.fabricApi = "0.160.6+26.3"
+versions.modMenu = "21.0.0-beta.1"
+
+["26.1-fabric"]
+versioning = "range"
+mc.max = "26.2"
+versions.fabricApi = "0.145.1+26.1"
+versions.modMenu = "18.0.0"

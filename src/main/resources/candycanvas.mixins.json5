@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "at.yedel.candycanvas.mixin",
+  "compatibilityLevel": "${mixinJava}",
+  // hello comment
+  /* multiline comment */
+  "mixins": [
+    "LavaFluidMixin",
+    "LiquidBlockMixin",
+    "BlockBehaviourMixin",
+    "ReplaceDiskMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "${modId}",
+  "version": "${version}",
+  "name": "${modName}",
+  "description": "${modDescription}",
+  "authors": [
+    "Yedel"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/${modId}",
+    "issues": "https://github.com/Yedelo/${modName}/issues",
+    "sources": "https://github.com/Yedelo/${modName}"
+  },
+  "license": "${license}",
+  "icon": "${modIcon}",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "at.yedel.${modId}.${modName}"
+    ]
+  },
+  "mixins": [
+    "${modId}.mixins.json5"
+  ],
+  "depends": {
+    "java": "${java}",
+    "fabricloader": "${fabricLoader}",
+    "minecraft": "${minecraft}",
+    "fabric-api": "*",
+    "supermartijn642configlib": "${smcl}"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.github_releases": "https://github.com/Yedelo/${modName}/releases/",
+        "modmenu.modrinth": "https://modrinth.com/mod/${modId}"
+      }
+    }
+  }
+}
