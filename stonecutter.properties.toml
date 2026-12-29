@@ -1,5 +1,5 @@
 versions.fabricLoader = "0.19.3"
-versions.papyrus = "1.1.8"
+versions.papyrus = "1.0.0"
 
 ["26.1-fabric"]
 versioning = "range"
