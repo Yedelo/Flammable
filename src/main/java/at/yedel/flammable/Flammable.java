@@ -2,6 +2,15 @@ package at.yedel.flammable;
 
 
 import at.yedel.flammable.config.FlammableConfig;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.EntityHitResult;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import net.fabricmc.api.ModInitializer;
@@ -20,5 +29,22 @@ public class Flammable implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		initialize();
+		UseEntityCallback.EVENT.register((player, level, hand, entity, result) -> {
+			if (onUseEntity(player, level, hand, entity)) return InteractionResult.SUCCESS_SERVER;
+			return InteractionResult.PASS;
+		});
+	}
+
+	private boolean onUseEntity(Player player, Level level, InteractionHand hand, Entity entity) {
+		//@TODO everything
+		if (!level.isClientSide()) {
+			if (FlammableConfig.enabled.get()) {
+				if (player.isHolding(Items.FLINT_AND_STEEL)) {
+					entity.setRemainingFireTicks(80);
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 }
