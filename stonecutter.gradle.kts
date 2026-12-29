@@ -14,7 +14,7 @@ val modrinthLogoLink: String by project
 val versionType: String by project
 val githubBranch: String by project
 
-stonecutter active "26.3-fabric"
+stonecutter active "26.1-fabric"
 
 stonecutter parameters {
     val loader = current.project.split("-")[1]
@@ -51,7 +51,7 @@ stonecutter parameters {
             else -> JavaVersion.VERSION_1_8
         }
     })
-    val smclVersion by Declare(properties.getAs<String>("versions.smcl"))
+    val papyrusVersion by Declare(properties.getAs<String>("versions.papyrus"))
 
     val rangedVersion by Declare(properties.getAs<String>("versioning") == "range")
     val maxMc by Declare(if (rangedVersion) properties.getAs<String>("mc.max") else null)

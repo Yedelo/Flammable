@@ -32,7 +32,7 @@ val license: String by project
 val rangedVersion by CommonProperty<Boolean>()
 val maxMc by CommonProperty<String?>()
 val javaVersion by CommonProperty<JavaVersion>()
-val smclVersion by CommonProperty<String>()
+val papyrusVersion by CommonProperty<String>()
 val finalFileName by CommonProperty<String>()
 val modrinthReadme by CommonProperty<String>()
 
@@ -41,7 +41,8 @@ dependencies {
 	loomx.applyMojangMappings()
 	modImplementation("net.fabricmc:fabric-loader:${sc.properties.get("versions.fabricLoader")}")
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties.get("versions.fabricApi")}")
-	modImplementation("maven.modrinth:supermartijn642s-config-lib:$smclVersion-fabric-mc${sc.current.version}")
+	//@TODO replace the constant version id with `${papyrusVersion}-fabric-mc${sc.current.version}`
+	modImplementation("maven.modrinth:LN9BxssP:IsbqPDOi")
 }
 
 loom {
@@ -75,7 +76,7 @@ tasks {
 			val minecraftDependency =
 				if (rangedVersion) ">=${sc.current.version} <=${maxMc}" else sc.current.version
 			register("minecraft", minecraftDependency)
-			register("smcl", target(smclVersion))
+			register("papyrus", target(papyrusVersion))
 			register("mixinJava", "JAVA_${javaVersion.majorVersion}")
 		}
 		filesMatching(listOf("fabric.mod.json", "$modId.mixins.json5")) { expand(props) }
@@ -118,7 +119,7 @@ publishMods {
 		}
 
 		requires("fabric-api")
-		requires("supermartijn642s-config-lib")
+		requires("papyrus-config-lib")
 	}
 
 	github {

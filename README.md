@@ -1,24 +1,14 @@
-# Candycanvas
+# Flammable
 
-![logo](src/main/resources/assets/candycanvas/candycanvas.png)
+![logo](src/main/resources/assets/flammable/flammable.png)
 
-![discord yedel](https://img.shields.io/badge/discord-yedel-blue)
+![github release version](https://img.shields.io/github/v/release/Yedelo/Flammable?include_prereleases&label=github) ![modrinth latest version](https://img.shields.io/modrinth/v/SzgU2Fvt?label=modrinth) ![discord yedel](https://img.shields.io/badge/discord-yedel-blue)
 
-![github release version](https://img.shields.io/github/v/release/Yedelo/Candycanvas?include_prereleases&label=github)
+Set entities ablaze at your hands' will
 
-![modrinth latest version](https://img.shields.io/modrinth/v/SzgU2Fvt?label=modrinth)
+## Dependencies
 
-Randomize the outcome of different block events
-
-# Dependencies
-
-- [SuperMartijn642's Config Lib](https://modrinth.com/mod/supermartijn642s-config-lib)
+- [Papyrus Config Lib](https://modrinth.com/mod/papyrus-config-lib)
 
 ## Features
 
-Features can be configured under the `config/candycanvas-Candycanvas.json` file:
-
-- Randomize Liquid Collisions
-  - Randomize stone, obsidian, cobblestone, and basalt generation individually
-- Randomize Explosions
-- Randomize Frost Walker

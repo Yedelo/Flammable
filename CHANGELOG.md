@@ -1,3 +1,3 @@
-## **2.1.2**
+## **2.0.0**
 
-- Added support for Minecraft 26.4.1
+- Initial fire

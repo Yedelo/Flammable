@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "package": "at.yedel.flammable.mixin",
+  "compatibilityLevel": "${mixinJava}",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
