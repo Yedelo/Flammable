@@ -3,10 +3,15 @@ package at.yedel.flammable;
 
 import at.yedel.flammable.config.FlammableConfig;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
@@ -36,14 +41,16 @@ public class Flammable implements ModInitializer {
 	}
 
 	private boolean onUseEntity(Player player, Level level, InteractionHand hand, Entity entity) {
-		//@TODO everything
 		if (!level.isClientSide()) {
 			if (FlammableConfig.enabled.get()) {
-				if (player.isHolding(Items.FLINT_AND_STEEL)) {
-					entity.setRemainingFireTicks(80);
+				if (entity instanceof Creeper && !FlammableConfig.igniteCreepers.get()) return false;
+                ItemStack item = hand == InteractionHand.MAIN_HAND ? player.getMainHandItem() : player.getOffhandItem();
+                if (FlammableConfig.ignitionItems.get().stream().anyMatch(item::is)) {
+                    entity.setRemainingFireTicks(FlammableConfig.ignitionTicks.get());
+                    item.hurtAndBreak(FlammableConfig.durabilityCost.get(), player, hand);
 					return true;
-				}
-			}
+                }
+            }
 		}
 		return false;
 	}
