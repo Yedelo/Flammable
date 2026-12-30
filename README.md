@@ -12,3 +12,6 @@ Set entities ablaze at your hands' will
 
 ## Features
 
+- Ignite a wide range of entities, from monsters to friendlies to armor stands!
+- Ignite with any item, for any duration, for any durability
+- Ignite creepers instead of fushing them
